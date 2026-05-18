@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ENEM Nota Máxima — Guia Completo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+*,
+*::before,
+*::after{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-overflow-scrolling:touch;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body,
+html{
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+:root{
+  --bg:#0a0a0f;
+  --surface:#13131a;
+  --surface2:#1c1c28;
+  --border:rgba(255,255,255,0.07);
+
+  --accent:#f0c040;
+  --accent2:#ffdb7a;
+  --accent3:#4fc3a1;
+
+  --text:#e8e8f0;
+  --muted:#8d8da9;
+
+  --glow:rgba(240,192,64,0.18);
+
+  --section-px:clamp(1.2rem,5vw,6%);
+  --section-py:clamp(70px,9vw,120px);
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+
+  -webkit-text-size-adjust:100%;
+}
+
+img{
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  display:block;
+}
+
+a{
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+.container{
+  width:100%;
+  max-width:1400px;
+  margin:0 auto;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:999;
+
+  min-height:72px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:16px var(--section-px);
+
+  background:rgba(10,10,15,0.92);
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.1rem,3vw,1.5rem);
+  font-weight:900;
+  color:var(--accent);
+  letter-spacing:-1px;
+}
+
+.nav-logo span{
+  color:var(--text);
+}
+
+.nav-links{
+  display:flex;
+  gap:2rem;
+  list-style:none;
+}
+
+.nav-links a{
+  color:var(--muted);
+  font-size:.95rem;
+  font-weight:600;
+  transition:.25s;
+}
+
+.nav-links a:hover{
+  color:var(--accent);
+}
+
+.nav-cta{
+  background:var(--accent);
+  color:#000;
+  padding:12px 22px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:.9rem;
+  transition:.25s;
+}
+
+.nav-cta:hover{
+  transform:translateY(-2px);
+}
+
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+.hamburger span{
+  width:24px;
+  height:2px;
+  border-radius:999px;
+  background:white;
+  transition:.3s;
+}
+
+.hamburger.open span:nth-child(1){
+  transform:translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2){
+  opacity:0;
+}
+
+.hamburger.open span:nth-child(3){
+  transform:translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+.mobile-menu{
+  position:fixed;
+  top:72px;
+  left:0;
+  right:0;
+
+  z-index:998;
+
+  background:rgba(10,10,15,.98);
+
+  backdrop-filter:blur(18px);
+
+  display:none;
+  flex-direction:column;
+
+  padding:1.5rem var(--section-px) 2rem;
+
+  border-bottom:1px solid var(--border);
+}
+
+.mobile-menu.open{
+  display:flex;
+}
+
+.mobile-menu a{
+  color:var(--text);
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+  font-weight:600;
+}
+
+.mobile-cta{
+  margin-top:1rem;
+  border:none !important;
+
+  background:var(--accent);
+  color:#000 !important;
+
+  border-radius:10px;
+  text-align:center;
+  padding:15px !important;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{
+  min-height:100dvh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+
+  padding:
+    clamp(120px,18vw,180px)
+    var(--section-px)
+    clamp(70px,8vw,100px);
+
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background:
+  radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    rgba(240,192,64,.09) 0%,
+    transparent 70%
+  );
+
+  pointer-events:none;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  background:rgba(240,192,64,.12);
+  border:1px solid rgba(240,192,64,.25);
+
+  color:var(--accent);
+
+  padding:8px 18px;
+  border-radius:999px;
+
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+
+  margin-bottom:1.5rem;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+
+  font-size:clamp(2.5rem,8vw,6rem);
+  line-height:1.05;
+  letter-spacing:-2px;
+
+  max-width:900px;
+  margin:auto;
+}
+
+.hero h1 em{
+  color:var(--accent);
+  font-style:normal;
+}
+
+.hero-sub{
+  margin:1.5rem auto 0;
+
+  max-width:650px;
+
+  color:var(--muted);
+
+  line-height:1.8;
+
+  font-size:clamp(.95rem,2vw,1.1rem);
+
+  text-wrap:pretty;
+}
+
+.hero-actions{
+  margin-top:2.5rem;
+
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn-primary,
+.btn-outline,
+.plan-btn,
+.modal-submit{
+  min-height:48px;
+}
+
+.btn-primary{
+  background:var(--accent);
+  color:#000;
+
+  padding:14px 28px;
+  border-radius:10px;
+
+  font-weight:700;
+
+  transition:.25s;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 40px var(--glow);
+}
+
+.btn-outline{
+  border:1px solid var(--border);
+  color:white;
+
+  padding:14px 28px;
+  border-radius:10px;
+
+  font-weight:600;
+}
+
+.btn-outline:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.hero-stats{
+  margin-top:4rem;
+
+  display:flex;
+  gap:3rem;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.stat{
+  text-align:center;
+}
+
+.stat-num{
+  font-family:'DM Mono',monospace;
+  font-size:clamp(1.8rem,4vw,2.5rem);
+  color:var(--accent);
+}
+
+.stat-label{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:.75rem;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+section{
+  padding:var(--section-py) var(--section-px);
+}
+
+.section-tag{
+  display:inline-block;
+
+  color:var(--accent);
+
+  text-transform:uppercase;
+  letter-spacing:2px;
+
+  font-size:.72rem;
+  font-weight:700;
+
+  margin-bottom:1rem;
+}
+
+.section-title{
+  font-family:'Playfair Display',serif;
+
+  font-size:clamp(2rem,5vw,3.5rem);
+  line-height:1.1;
+  letter-spacing:-1px;
+}
+
+.section-sub{
+  margin-top:.8rem;
+
+  color:var(--muted);
+
+  max-width:650px;
+  line-height:1.8;
+
+  text-wrap:pretty;
+}
+
+/* =========================================================
+   MATÉRIAS
+========================================================= */
+#materias{
+  background:var(--surface);
+}
+
+.materias-header{
+  text-align:center;
+  margin-bottom:3rem;
+}
+
+.materias-header .section-sub{
+  margin:auto;
+  margin-top:1rem;
+}
+
+.tabs{
+  display:flex;
+  gap:.7rem;
+  justify-content:center;
+  flex-wrap:wrap;
+
+  margin-bottom:2.5rem;
+}
+
+.tab-btn{
+  background:var(--surface2);
+  border:1px solid var(--border);
+
+  color:var(--muted);
+
+  padding:10px 18px;
+  border-radius:8px;
+
+  cursor:pointer;
+
+  font-weight:700;
+
+  transition:.25s;
+
+  font-family:inherit;
+}
+
+.tab-btn.active,
+.tab-btn:hover{
+  background:var(--accent);
+  color:#000;
+  border-color:var(--accent);
+}
+
+.tab-content{
+  display:none;
+}
+
+.tab-content.active{
+  display:block;
+}
+
+.content-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.2rem;
+}
+
+.content-card{
+  background:var(--bg);
+  border:1px solid var(--border);
+
+  border-radius:16px;
+  padding:1.5rem;
+
+  transition:.3s;
+
+  cursor:pointer;
+
+  will-change:transform;
+}
+
+.content-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(240,192,64,.25);
+}
+
+.card-icon{
+  font-size:2rem;
+  margin-bottom:1rem;
+}
+
+.card-title{
+  font-size:1.1rem;
+  font-weight:700;
+}
+
+.card-desc{
+  margin-top:.5rem;
+  color:var(--muted);
+  line-height:1.7;
+
+  text-wrap:pretty;
+}
+
+.card-topics{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+
+  margin-top:1rem;
+}
+
+.topic-tag{
+  background:var(--surface2);
+
+  padding:5px 10px;
+  border-radius:999px;
+
+  color:var(--muted);
+
+  font-size:.72rem;
+  font-weight:700;
+}
+
+.card-expanded{
+  display:none;
+
+  margin-top:1rem;
+  padding-top:1rem;
+
+  border-top:1px solid var(--border);
+}
+
+.card-expanded.open{
+  display:block;
+}
+
+.card-expanded ul{
+  padding-left:1rem;
+  line-height:2;
+  color:var(--muted);
+}
+
+.card-expanded li::marker{
+  color:var(--accent);
+}
+
+/* =========================================================
+   REDAÇÃO
+========================================================= */
+.redacao-grid{
+  margin-top:3rem;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:1.5rem;
+}
+
+.redacao-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+
+  border-radius:18px;
+  padding:2rem;
+
+  will-change:transform;
+}
+
+.redacao-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  margin-bottom:1rem;
+}
+
+.redacao-card p{
+  color:var(--muted);
+  line-height:1.8;
+
+  text-wrap:pretty;
+}
+
+.redacao-card ul{
+  margin-top:1rem;
+  padding-left:1rem;
+
+  color:var(--muted);
+  line-height:2;
+}
+
+.redacao-card li::marker{
+  color:var(--accent3);
+}
+
+/* =========================================================
+   DICAS
+========================================================= */
+#dicas{
+  background:var(--surface);
+}
+
+.tips-list{
+  margin-top:3rem;
+
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+
+.tip-item{
+  background:var(--bg);
+  border:1px solid var(--border);
+
+  border-radius:16px;
+
+  padding:1.5rem;
+
+  display:flex;
+  gap:1.2rem;
+
+  transition:.25s;
+
+  will-change:transform;
+}
+
+.tip-item:hover{
+  border-color:rgba(240,192,64,.2);
+}
+
+.tip-num{
+  font-family:'DM Mono',monospace;
+  font-size:2rem;
+  color:var(--accent);
+}
+
+.tip-content h4{
+  margin-bottom:.4rem;
+}
+
+.tip-content p{
+  color:var(--muted);
+  line-height:1.8;
+
+  text-wrap:pretty;
+}
+
+/* =========================================================
+   PLANOS
+========================================================= */
+.planos-header{
+  text-align:center;
+  margin-bottom:3rem;
+}
+
+.planos-header .section-sub{
+  margin:auto;
+  margin-top:1rem;
+}
+
+.planos-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+
+  max-width:1100px;
+  margin:auto;
+}
+
+.plan-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+
+  border-radius:20px;
+  padding:2rem;
+
+  position:relative;
+
+  transition:.3s;
+
+  will-change:transform;
+}
+
+.plan-card:hover{
+  transform:translateY(-6px);
+}
+
+.plan-card.featured{
+  border-color:var(--accent);
+
+  background:
+  linear-gradient(
+    180deg,
+    rgba(240,192,64,.06),
+    var(--surface)
+  );
+}
+
+.plan-badge{
+  position:absolute;
+  top:-12px;
+  left:50%;
+  transform:translateX(-50%);
+
+  background:var(--accent);
+  color:#000;
+
+  padding:5px 14px;
+  border-radius:999px;
+
+  font-size:.72rem;
+  font-weight:700;
+}
+
+.plan-name{
+  color:var(--muted);
+
+  font-size:.8rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.plan-price{
+  font-family:'DM Mono',monospace;
+  font-size:3rem;
+
+  margin:.8rem 0;
+}
+
+.plan-period{
+  color:var(--muted);
+}
+
+.plan-divider{
+  border:none;
+  border-top:1px solid var(--border);
+
+  margin:1.5rem 0;
+}
+
+.plan-features{
+  list-style:none;
+
+  display:flex;
+  flex-direction:column;
+  gap:.8rem;
+}
+
+.plan-features li{
+  color:var(--muted);
+
+  display:flex;
+  gap:10px;
+}
+
+.plan-features li::before{
+  content:'✓';
+  color:var(--accent3);
+  font-weight:700;
+}
+
+.plan-features li.off{
+  opacity:.4;
+}
+
+.plan-features li.off::before{
+  content:'×';
+}
+
+.plan-btn{
+  width:100%;
+  margin-top:2rem;
+
+  border:none;
+  border-radius:10px;
+
+  cursor:pointer;
+
+  font-weight:700;
+  font-family:inherit;
+
+  transition:.25s;
+}
+
+.plan-btn-primary{
+  background:var(--accent);
+  color:#000;
+}
+
+.plan-btn-outline{
+  background:transparent;
+  border:1px solid var(--border);
+  color:white;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer{
+  background:var(--surface);
+
+  border-top:1px solid var(--border);
+
+  text-align:center;
+
+  padding:3rem var(--section-px);
+}
+
+footer p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+footer strong{
+  color:var(--accent);
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.75);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:16px;
+
+  opacity:0;
+  pointer-events:none;
+
+  transition:.3s;
+
+  z-index:1000;
+}
+
+.modal-overlay.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal{
+  background:var(--surface);
+
+  border:1px solid var(--border);
+
+  border-radius:20px;
+
+  padding:2rem;
+
+  width:100%;
+  max-width:480px;
+
+  transform:scale(.95);
+
+  transition:.3s;
+
+  position:relative;
+}
+
+.modal-overlay.open .modal{
+  transform:scale(1);
+}
+
+.modal-close{
+  position:absolute;
+  top:1rem;
+  right:1rem;
+
+  background:none;
+  border:none;
+
+  color:var(--muted);
+
+  font-size:1.7rem;
+  cursor:pointer;
+}
+
+.modal h3{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  margin-bottom:.5rem;
+}
+
+.modal p{
+  color:var(--muted);
+}
+
+.modal-plan{
+  margin:1.5rem 0;
+
+  background:var(--surface2);
+
+  padding:1rem;
+  border-radius:12px;
+
+  display:flex;
+  justify-content:space-between;
+}
+
+.form-group{
+  margin-bottom:1rem;
+}
+
+.form-group label{
+  display:block;
+
+  margin-bottom:6px;
+
+  color:var(--muted);
+
+  font-size:.82rem;
+  font-weight:700;
+}
+
+.form-group input{
+  width:100%;
+
+  background:var(--bg);
+
+  border:1px solid var(--border);
+
+  color:white;
+
+  padding:14px;
+  border-radius:10px;
+
+  font-size:1rem;
+
+  outline:none;
+}
+
+.form-group input:focus{
+  border-color:var(--accent);
+}
+
+.modal-submit{
+  width:100%;
+
+  border:none;
+  border-radius:10px;
+
+  background:var(--accent);
+  color:#000;
+
+  cursor:pointer;
+
+  font-weight:700;
+}
+
+/* =========================================================
+   ANIMAÇÕES
+========================================================= */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:.8s;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+@media(max-width:900px){
+
+  .nav-links,
+  .nav-cta{
+    display:none;
+  }
+
+  .hamburger{
+    display:flex;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .hero-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .btn-primary,
+  .btn-outline{
+    width:100%;
+    text-align:center;
+  }
+
+  .tabs{
+    gap:.5rem;
+  }
+
+  .tab-btn{
+    flex:1 1 calc(50% - .5rem);
+  }
+
+  .tip-item{
+    flex-direction:column;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero{
+    padding-top:120px;
+  }
+
+  .hero h1{
+    letter-spacing:-1px;
+  }
+
+  .planos-grid,
+  .redacao-grid,
+  .content-grid{
+    grid-template-columns:1fr;
+  }
+
+  .modal{
+    border-radius:20px 20px 0 0;
+
+    margin-top:auto;
+
+    max-width:100%;
+    max-height:92dvh;
+  }
+
+}
+
+@media(min-width:768px) and (max-width:1100px){
+
+  .hero h1{
+    max-width:700px;
+  }
+
+  .hero-sub{
+    max-width:550px;
+  }
+
+  .planos-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  *{
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+NAVBAR
+========================================================= -->
+<nav>
+
+  <div class="nav-logo">
+    ENEM <span>Nota Máxima</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#materias">Matérias</a></li>
+    <li><a href="#redacao">Redação</a></li>
+    <li><a href="#dicas">Dicas</a></li>
+    <li><a href="#planos">Planos</a></li>
+  </ul>
+
+  <a href="#planos" class="nav-cta">
+    Começar agora
+  </a>
+
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+
+  <a href="#materias">📚 Matérias</a>
+  <a href="#redacao">✍️ Redação</a>
+  <a href="#dicas">💡 Dicas</a>
+  <a href="#planos">📦 Planos</a>
+
+  <a href="#planos" class="mobile-cta">
+    Começar agora →
+  </a>
+
+</div>
+
+<!-- =========================================================
+HERO
+========================================================= -->
+<section class="hero">
+
+  <div class="container hero-content">
+
+    <div class="hero-badge">
+      🎯 Guia completo 2025
+    </div>
+
+    <h1>
+      Conquiste sua<br>
+      <em>Nota Máxima</em><br>
+      no ENEM
+    </h1>
+
+    <p class="hero-sub">
+      Conteúdos organizados, técnicas de redação,
+      resumos por matéria e estratégias para tirar
+      1000 pontos no maior vestibular do Brasil.
+    </p>
+
+    <div class="hero-actions">
+
+      <a href="#materias" class="btn-primary">
+        Ver conteúdos gratuitos
+      </a>
+
+      <a href="#planos" class="btn-outline">
+        Planos com materiais
+      </a>
+
+    </div>
+
+    <div class="hero-stats">
+
+      <div class="stat">
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Matérias</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Tópicos</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Competências</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-num">1000</div>
+        <div class="stat-label">Pontos</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+MATÉRIAS
+========================================================= -->
+<section id="materias">
+
+  <div class="container">
+
+    <div class="materias-header reveal">
+
+      <div class="section-tag">
+        📚 Conteúdo
+      </div>
+
+      <h2 class="section-title">
+        Matérias do ENEM
+      </h2>
+
+      <p class="section-sub">
+        Clique em qualquer card para expandir os tópicos cobrados.
+      </p>
+
+    </div>
+
+    <div class="tabs">
+
+      <button class="tab-btn active" onclick="switchTab('humanas', this)">
+        Ciências Humanas
+      </button>
+
+      <button class="tab-btn" onclick="switchTab('natureza', this)">
+        Ciências da Natureza
+      </button>
+
+      <button class="tab-btn" onclick="switchTab('matematica', this)">
+        Matemática
+      </button>
+
+      <button class="tab-btn" onclick="switchTab('linguagens', this)">
+        Linguagens
+      </button>
+
+    </div>
+
+    <!-- TAB -->
+    <div class="tab-content active" id="tab-humanas">
+
+      <div class="content-grid">
+
+        <div class="content-card" onclick="toggleCard(this)">
+
+          <div class="card-icon">🌍</div>
+
+          <div class="card-title">
+            Geografia
+          </div>
+
+          <div class="card-desc">
+            Geopolítica, urbanização, meio ambiente e território.
+          </div>
+
+          <div class="card-topics">
+            <span class="topic-tag">Geopolítica</span>
+            <span class="topic-tag">Urbanização</span>
+            <span class="topic-tag">Clima</span>
+          </div>
+
+          <div class="card-expanded">
+
+            <ul>
+              <li>Globalização</li>
+              <li>Blocos econômicos</li>
+              <li>Questões ambientais</li>
+              <li>Urbanização brasileira</li>
+              <li>Fluxos migratórios</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <div class="content-card" onclick="toggleCard(this)">
+
+          <div class="card-icon">📜</div>
+
+          <div class="card-title">
+            História
+          </div>
+
+          <div class="card-desc">
+            Brasil Colônia, guerras mundiais e política.
+          </div>
+
+          <div class="card-topics">
+            <span class="topic-tag">Brasil</span>
+            <span class="topic-tag">Guerras</span>
+            <span class="topic-tag">República</span>
+          </div>
+
+          <div class="card-expanded">
+
+            <ul>
+              <li>Era Vargas</li>
+              <li>Ditadura Militar</li>
+              <li>Revolução Francesa</li>
+              <li>Guerra Fria</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- OUTRAS TABS -->
+    <div class="tab-content" id="tab-natureza">
+      <div class="content-grid">
+
+        <div class="content-card" onclick="toggleCard(this)">
+          <div class="card-icon">⚗️</div>
+          <div class="card-title">Química</div>
+          <div class="card-desc">
+            Reações químicas, orgânica e estequiometria.
+          </div>
+        </div>
+
+        <div class="content-card" onclick="toggleCard(this)">
+          <div class="card-icon">🔬</div>
+          <div class="card-title">Biologia</div>
+          <div class="card-desc">
+            Genética, ecologia e fisiologia.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-matematica">
+      <div class="content-grid">
+
+        <div class="content-card">
+          <div class="card-icon">📐</div>
+          <div class="card-title">Geometria</div>
+          <div class="card-desc">
+            Geometria plana, espacial e trigonometria.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-icon">📊</div>
+          <div class="card-title">Funções</div>
+          <div class="card-desc">
+            Função do 1º e 2º grau, logaritmos e PA/PG.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-linguagens">
+      <div class="content-grid">
+
+        <div class="content-card">
+          <div class="card-icon">📖</div>
+          <div class="card-title">Português</div>
+          <div class="card-desc">
+            Interpretação textual e gramática.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-icon">🌐</div>
+          <div class="card-title">Inglês</div>
+          <div class="card-desc">
+            Reading e interpretação.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+REDAÇÃO
+========================================================= -->
+<section id="redacao">
+
+  <div class="container">
+
+    <div class="reveal">
+
+      <div class="section-tag">
+        ✍️ Redação
+      </div>
+
+      <h2 class="section-title">
+        Redação Nota 1000
+      </h2>
+
+      <p class="section-sub">
+        Domine as 5 competências avaliadas pelo ENEM.
+      </p>
+
+    </div>
+
+    <div class="redacao-grid">
+
+      <div class="redacao-card reveal">
+
+        <h3>Estrutura ideal</h3>
+
+        <p>
+          Introdução, desenvolvimento 1, desenvolvimento 2
+          e conclusão com proposta de intervenção completa.
+        </p>
+
+      </div>
+
+      <div class="redacao-card reveal">
+
+        <h3>Repertório sociocultural</h3>
+
+        <p>
+          Use filósofos, dados históricos, Constituição,
+          ONU e referências literárias.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+DICAS
+========================================================= -->
+<section id="dicas">
+
+  <div class="container">
+
+    <div class="reveal">
+
+      <div class="section-tag">
+        💡 Estratégias
+      </div>
+
+      <h2 class="section-title">
+        Como alcançar a nota máxima
+      </h2>
+
+    </div>
+
+    <div class="tips-list">
+
+      <div class="tip-item reveal">
+
+        <div class="tip-num">01</div>
+
+        <div class="tip-content">
+          <h4>Faça provas anteriores</h4>
+
+          <p>
+            Resolva pelo menos os últimos 5 ENEMs.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="tip-item reveal">
+
+        <div class="tip-num">02</div>
+
+        <div class="tip-content">
+          <h4>Treine redação</h4>
+
+          <p>
+            Faça uma redação por semana.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+PLANOS
+========================================================= -->
+<section id="planos">
+
+  <div class="container">
+
+    <div class="planos-header reveal">
+
+      <div class="section-tag">
+        📦 Planos
+      </div>
+
+      <h2 class="section-title">
+        Materiais de Estudo
+      </h2>
+
+    </div>
+
+    <div class="planos-grid">
+
+      <div class="plan-card reveal">
+
+        <div class="plan-name">Básico</div>
+
+        <div class="plan-price">
+          R$19,90
+        </div>
+
+        <div class="plan-period">
+          pagamento único
+        </div>
+
+        <hr class="plan-divider">
+
+        <ul class="plan-features">
+          <li>Apostila PDF</li>
+          <li>Resumos</li>
+          <li>30 questões</li>
+          <li class="off">Simulados</li>
+        </ul>
+
+        <button class="plan-btn plan-btn-outline"
+          onclick="openModal('Básico','R$19,90')">
+
+          Adquirir
+
+        </button>
+
+      </div>
+
+      <div class="plan-card featured reveal">
+
+        <div class="plan-badge">
+          ⭐ Mais popular
+        </div>
+
+        <div class="plan-name">
+          Completo
+        </div>
+
+        <div class="plan-price">
+          R$49,90
+        </div>
+
+        <div class="plan-period">
+          pagamento único
+        </div>
+
+        <hr class="plan-divider">
+
+        <ul class="plan-features">
+          <li>Todas as matérias</li>
+          <li>Mapas mentais</li>
+          <li>200+ questões</li>
+          <li>Resumos completos</li>
+        </ul>
+
+        <button class="plan-btn plan-btn-primary"
+          onclick="openModal('Completo','R$49,90')">
+
+          Adquirir
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+FOOTER
+========================================================= -->
+<footer>
+
+  <div class="container">
+
+    <p>
+      © 2025 <strong>ENEM Nota Máxima</strong>
+    </p>
+
+    <p>
+      Material educacional para estudantes do ENEM.
+    </p>
+
+  </div>
+
+</footer>
+
+<!-- =========================================================
+MODAL
+========================================================= -->
+<div class="modal-overlay" id="modal">
+
+  <div class="modal">
+
+    <button class="modal-close" onclick="closeModal()">
+      ×
+    </button>
+
+    <h3>Finalizar compra</h3>
+
+    <p>
+      Preencha seus dados.
+    </p>
+
+    <div class="modal-plan">
+
+      <div id="modal-plan-name">
+        Plano Completo
+      </div>
+
+      <div id="modal-plan-price">
+        R$49,90
+      </div>
+
+    </div>
+
+    <div class="form-group">
+
+      <label>Nome</label>
+
+      <input type="text" placeholder="Seu nome">
+
+    </div>
+
+    <div class="form-group">
+
+      <label>E-mail</label>
+
+      <input type="email" placeholder="email@gmail.com">
+
+    </div>
+
+    <button class="modal-submit">
+      Ir para pagamento →
+    </button>
+
+  </div>
+
+</div>
+
+<!-- =========================================================
+SCRIPT
+========================================================= -->
+<script>
+
+/* MENU MOBILE */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+
+});
+
+/* TABS */
+function switchTab(id, btn){
+
+  document
+    .querySelectorAll('.tab-content')
+    .forEach(tab => tab.classList.remove('active'));
+
+  document
+    .querySelectorAll('.tab-btn')
+    .forEach(button => button.classList.remove('active'));
+
+  document
+    .getElementById('tab-' + id)
+    .classList.add('active');
+
+  btn.classList.add('active');
+
+}
+
+/* EXPANDIR CARD */
+function toggleCard(card){
+
+  const expanded = card.querySelector('.card-expanded');
+
+  if(expanded){
+    expanded.classList.toggle('open');
+  }
+
+}
+
+/* MODAL */
+const modal = document.getElementById('modal');
+
+function openModal(name, price){
+
+  document.getElementById('modal-plan-name').textContent =
+    'Plano ' + name;
+
+  document.getElementById('modal-plan-price').textContent =
+    price;
+
+  modal.classList.add('open');
+
+  document.body.style.overflow = 'hidden';
+
+}
+
+function closeModal(){
+
+  modal.classList.remove('open');
+
+  document.body.style.overflow = '';
+
+}
+
+modal.addEventListener('click', e => {
+
+  if(e.target === modal){
+    closeModal();
+  }
+
+});
+
+/* ESC */
+document.addEventListener('keydown', e => {
+
+  if(e.key === 'Escape'){
+    closeModal();
+  }
+
+});
+
+/* SCROLL REVEAL */
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+
+  });
+
+}, {
+  threshold:0.1
+});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
